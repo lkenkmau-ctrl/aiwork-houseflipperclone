@@ -1,0 +1,55 @@
+appId: com.houseflipper.clone
+productName: House Flipper Clone
+copyright: © 2026 lkenkmau-ctrl
+
+directories:
+  output: release
+  buildResources: assets
+
+files:
+  - main.js
+  - preload.js
+  - dist/**/*
+  - assets/icon.png
+  - package.json
+  - "!**/*.map"
+
+asar: true
+
+win:
+  icon: assets/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: ${productName}-${version}-win-${arch}.${ext}
+
+nsis:
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+
+mac:
+  icon: assets/icon.icns
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+  category: public.app-category.games
+  artifactName: ${productName}-${version}-mac-${arch}.${ext}
+
+linux:
+  icon: assets/icon.png
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: tar.gz
+      arch: [x64]
+  category: Game
+  maintainer: lkenkmau-ctrl
+  artifactName: ${productName}-${version}-linux-${arch}.${ext}
+
+publish:
+  provider: github
+  owner: lkenkmau-ctrl
+  repo: house-flipper-clone

@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+release/
+.electron-dist/
+*.tsbuildinfo
+
+# Electron-builder caches
+.cache/
+
+# Environment / secrets
+.env
+.env.*
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Scratch
+tmp/
+scratch/
